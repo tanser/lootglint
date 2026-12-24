@@ -2,7 +2,7 @@
 
 ## Exiled Exchange 2
 
-Mod texts in `src/data` were checked against, and partly taken from, the data files of [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2).
+Mod texts and trade filter ids in `src/data` were checked against, and partly taken from, the data files of [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2).
 
 ```
 MIT License

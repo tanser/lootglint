@@ -29,6 +29,7 @@ const shapes: Partial<Record<PageId, React.ReactNode>> = {
       <path d="M15.5 15.5L21 21M8 10.5l2 2 3-4" />
     </>
   ),
+  craft: <path d="M4 5h16v3h-6v4l4 6v2H6v-2l4-6V8H7a3 3 0 0 1-3-3z" />,
 };
 
 export const Icon = ({ id }: { id: PageId }) => (
