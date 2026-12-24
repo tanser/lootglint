@@ -4,7 +4,14 @@ export type ItemKind = 'tablet' | 'waystone';
 export type TabletType =
   'ritual' | 'breach' | 'abyss' | 'delirium' | 'expedition' | 'temple' | 'overseer' | 'irradiated';
 export type WaystoneStat = 'itemRarity' | 'packSize' | 'rareMonsters' | 'dropChance';
-export type Mod = { id: string; type: TabletType | 'any'; tier: Tier; text: string[] };
+export type Mod = {
+  id: string;
+  type: TabletType | 'any';
+  tier: Tier;
+  text: string[];
+};
+
+export type Pair = { type: TabletType; mods: [string, string]; ask: number };
 
 export type Settings = {
   goal: Goal;

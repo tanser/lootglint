@@ -1,6 +1,7 @@
 import { TABLET_MODS, TABLET_TYPES } from '../data/tablets';
 import { WAYSTONE_MODS, WAYSTONE_STATS } from '../data/waystones';
 import { ALL_STATS, tierOf } from './builder';
+import { bandOf, bestPair, modsOf } from './pairs';
 import type { ItemKind, Mod, Settings, TabletType, WaystoneStat } from './types';
 
 export type Item = {
@@ -104,10 +105,21 @@ export function judge(item: Item, s: Settings): Verdict {
   const byTier = (t: string) => item.mods.filter((m) => tierOf(m, s.tiers) === t);
   const high = byTier('high');
   const check = byTier('check');
+  const pair = item.type && bestPair(item.type, item.mods, s);
   const reasons: Verdict['reasons'] = [
+    ...(pair
+      ? [
+          {
+            key: `pair-${bandOf(pair)}`,
+            value: modsOf(pair)
+              .map((m) => m.text[0]!)
+              .join(' + '),
+          },
+        ]
+      : []),
     ...high.map((m) => ({ key: 'high', value: m.text[0]! })),
     ...check.map((m) => ({ key: 'check', value: m.text[0]! })),
   ];
   if (item.uses !== undefined && item.uses <= 3) reasons.push({ key: 'uses', value: String(item.uses) });
-  return { code: high.length ? 'sell' : check.length >= 2 ? 'check' : check.length ? 'use' : 'low', reasons };
+  return { code: high.length || pair ? 'sell' : check.length >= 2 ? 'check' : check.length ? 'use' : 'low', reasons };
 }

@@ -5,7 +5,19 @@ import otherTexts from './other-tablet-texts.json';
 export const DATA_INFO = {
   patch: '1.0.1',
   checked: '2026-12-24',
-  tierSource: 'https://games.gg/path-of-exile-2/guides/path-of-exile-2-irradiated-tablet-farm-guide/',
+  /** Used for mods that were not checked on the trade site. The 0.5 guide only fills gaps. */
+  sources: [
+    {
+      name: 'GAMES.GG, 1.0',
+      url: 'https://games.gg/path-of-exile-2/guides/path-of-exile-2-irradiated-tablet-farm-guide/',
+    },
+    { name: 'poe2note, 1.0 listings', url: 'https://note.com/poe2note/n/nb28d28c8f312?hl=en' },
+    { name: 'LepreStore, 1.0', url: 'https://leprestore.com/guides/poe-2/poe-2-divine-orb-farming-1-0/' },
+    {
+      name: 'AKRPG, 0.5',
+      url: 'https://www.akrpg.com/news/1064--poe-2-precursor-tablets-guide-best-mods-price-reroll--farm-strategy',
+    },
+  ],
 };
 
 /** `marker` is the implicit line that identifies the type, even on renamed magic and rare tablets. */
@@ -22,14 +34,15 @@ export const TABLET_TYPES: Record<TabletType, { name: string; marker: string }> 
 
 /**
  * `#` stands for a rolled number. Several texts on one mod are wordings of the same mod.
- * tier: high = priority roll, check = supporting roll, low = no known demand.
+ * tier: high = sells on its own, check = supporting roll that needs a partner, low = no known demand.
+ * What sells together is in pairs.ts.
  */
 export const TABLET_MODS: Mod[] = [
   // Any tablet
   {
     id: 'any-random-mod',
     type: 'any',
-    tier: 'high',
+    tier: 'check',
     text: ['Map has # additional random Modifiers', 'Map has # additional random Modifier'],
   },
   {
@@ -38,11 +51,26 @@ export const TABLET_MODS: Mod[] = [
     tier: 'check',
     text: ['Map is inhabited by # additional Rogue Exiles', 'Map is inhabited by # additional Rogue Exile'],
   },
-  { id: 'any-effectiveness', type: 'any', tier: 'check', text: ['Monsters have #% increased Effectiveness'] },
-  { id: 'any-rare-monsters', type: 'any', tier: 'check', text: ['Map has #% increased number of Rare Monsters'] },
+  {
+    id: 'any-effectiveness',
+    type: 'any',
+    tier: 'check',
+    text: ['Monsters have #% increased Effectiveness'],
+  },
+  {
+    id: 'any-rare-monsters',
+    type: 'any',
+    tier: 'check',
+    text: ['Map has #% increased number of Rare Monsters'],
+  },
   { id: 'any-monster-rarity', type: 'any', tier: 'check', text: ['Map has #% increased Monster Rarity'] },
   { id: 'any-waystones', type: 'any', tier: 'check', text: ['#% increased Quantity of Waystones found in Map'] },
-  { id: 'any-item-rarity', type: 'any', tier: 'low', text: ['#% increased Rarity of Items found in Map'] },
+  {
+    id: 'any-item-rarity',
+    type: 'any',
+    tier: 'low',
+    text: ['#% increased Rarity of Items found in Map'],
+  },
   { id: 'any-pack-size', type: 'any', tier: 'low', text: ['#% increased Pack Size in Map'] },
   { id: 'any-magic-monsters', type: 'any', tier: 'low', text: ['Map has #% increased Magic Monsters'] },
   { id: 'any-gold', type: 'any', tier: 'low', text: ['#% increased Gold found in Map'] },
@@ -61,6 +89,9 @@ export const TABLET_MODS: Mod[] = [
   },
   { id: 'any-essence', type: 'any', tier: 'low', text: ['Map contains an additional Essence'] },
   { id: 'any-circle', type: 'any', tier: 'low', text: ['Map contains an additional Summoning Circle'] },
+
+  { id: 'any-shrine', type: 'any', tier: 'low', text: ['Map contains an additional Shrine'] },
+  { id: 'any-strongbox', type: 'any', tier: 'low', text: ['Map contains an additional Strongbox'] },
 
   // Ritual
   {
@@ -125,11 +156,14 @@ export const TABLET_MODS: Mod[] = [
   {
     id: 'breach-stabilised',
     type: 'breach',
-    tier: 'high',
-    text: [
-      'Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised',
-      'Unstable Breaches in Map spawn an additional Rare Monster when Stabilised',
-    ],
+    tier: 'check',
+    text: ['Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised'],
+  },
+  {
+    id: 'breach-stabilised-one',
+    type: 'breach',
+    tier: 'check',
+    text: ['Unstable Breaches in Map spawn an additional Rare Monster when Stabilised'],
   },
   {
     id: 'breach-rare-effect',
@@ -137,7 +171,12 @@ export const TABLET_MODS: Mod[] = [
     tier: 'check',
     text: ['#% increased Effectiveness of Rare Breach Monsters in Map'],
   },
-  { id: 'breach-hiveblood', type: 'breach', tier: 'check', text: ['#% increased Quantity of Hiveblood found in Map'] },
+  {
+    id: 'breach-hiveblood',
+    type: 'breach',
+    tier: 'check',
+    text: ['#% increased Quantity of Hiveblood found in Map'],
+  },
   { id: 'breach-wombgifts', type: 'breach', tier: 'check', text: ['#% increased Quantity of Wombgifts found in Map'] },
   {
     id: 'breach-additional',
@@ -164,15 +203,22 @@ export const TABLET_MODS: Mod[] = [
 
   // Abyss
   {
+    id: 'abyss-four',
+    type: 'abyss',
+    tier: 'check',
+    text: ['Map has #% chance to contain four additional Abysses', 'Map contains four additional Abysses'],
+  },
+  { id: 'abyss-additional', type: 'abyss', tier: 'low', text: ['Map contains an additional Abyss'] },
+  {
     id: 'abyss-depths',
     type: 'abyss',
-    tier: 'high',
+    tier: 'check',
     text: ['Abysses in Map have #% increased chance to lead to an Abyssal Depths'],
   },
   {
     id: 'abyss-pit-effect',
     type: 'abyss',
-    tier: 'high',
+    tier: 'check',
     text: [
       'Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%',
       'Abyssal Monsters in Map have increased Difficulty and Reward for each closed Pit',
@@ -199,7 +245,7 @@ export const TABLET_MODS: Mod[] = [
   {
     id: 'abyss-modifiers',
     type: 'abyss',
-    tier: 'low',
+    tier: 'check',
     text: ['#% increased chance for Abyssal monsters in Map to have Abyssal Modifiers'],
   },
   { id: 'abyss-monsters', type: 'abyss', tier: 'low', text: ['Abysses in Map spawn #% increased Monsters'] },
@@ -284,6 +330,13 @@ export const TABLET_MODS: Mod[] = [
     text: ['Map contains #% increased number of Runic Monster Markers'],
   },
 
+  {
+    id: 'expedition-verisium',
+    type: 'expedition',
+    tier: 'low',
+    text: ['Monsters from Verisium Remnants drop #% increased Verisium'],
+  },
+
   // Temple
   {
     id: 'temple-crystal',
@@ -293,7 +346,7 @@ export const TABLET_MODS: Mod[] = [
   },
   {
     id: 'temple-unique-mod',
-    type: 'temple',
+    type: 'any',
     tier: 'check',
     text: ['Unique Monsters have # additional Rare Modifiers', 'Unique Monsters have # additional Rare Modifier'],
   },
@@ -323,7 +376,12 @@ export const TABLET_MODS: Mod[] = [
   },
 
   // Overseer
-  { id: 'overseer-experience', type: 'overseer', tier: 'check', text: ['Map Bosses grant #% increased Experience'] },
+  {
+    id: 'overseer-experience',
+    type: 'overseer',
+    tier: 'check',
+    text: ['Map Bosses grant #% increased Experience'],
+  },
   {
     id: 'overseer-waystones',
     type: 'overseer',
@@ -344,40 +402,45 @@ export const TABLET_MODS: Mod[] = [
   },
   { id: 'overseer-spirits', type: 'overseer', tier: 'low', text: ['Map Bosses are Hunted by Azmeri Spirits'] },
 
-  // Irradiated
+  { id: 'overseer-azmeri', type: 'overseer', tier: 'low', text: ['Map contains # additional Azmeri Spirits'] },
+  { id: 'overseer-essences', type: 'overseer', tier: 'low', text: ['Map contains # additional Essences'] },
+  { id: 'overseer-shrines', type: 'overseer', tier: 'low', text: ['Map contains # additional Shrines'] },
+  { id: 'overseer-strongboxes', type: 'overseer', tier: 'low', text: ['Map contains # additional Strongboxes'] },
+
+  // Any tablet. Irradiated tablets have no mods of their own; the ids are kept for old share links.
   {
     id: 'irradiated-shrines',
-    type: 'irradiated',
+    type: 'any',
     tier: 'low',
     text: ['Map has #% increased chance to contain Shrines'],
   },
   {
     id: 'irradiated-strongboxes',
-    type: 'irradiated',
+    type: 'any',
     tier: 'low',
     text: ['Map has #% increased chance to contain Strongboxes'],
   },
   {
     id: 'irradiated-essences',
-    type: 'irradiated',
+    type: 'any',
     tier: 'low',
     text: ['Map has #% increased chance to contain Essences'],
   },
   {
     id: 'irradiated-exiles',
-    type: 'irradiated',
+    type: 'any',
     tier: 'low',
     text: ['Map has #% increased chance to contain Rogue Exiles'],
   },
   {
     id: 'irradiated-circles',
-    type: 'irradiated',
+    type: 'any',
     tier: 'low',
     text: ['Map has #% increased chance to contain a Summoning Circle'],
   },
   {
     id: 'irradiated-spirits',
-    type: 'irradiated',
+    type: 'any',
     tier: 'low',
     text: ['Map has #% increased chance to contain Azmeri Spirits'],
   },

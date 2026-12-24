@@ -10,7 +10,7 @@ import { t } from '../i18n';
 import { PLANNED, REPO, TOOLS } from '../tools';
 import { Icon } from './icons';
 import { Link } from './router';
-import { Glyph, VerdictView } from './shared';
+import { Glyph, SourceLinks, VerdictView } from './shared';
 
 /** A real search over the sample stash, so the picture shows what the tool does. */
 const heroSearch = buildSearches(DEFAULTS)[0]!.value;
@@ -123,9 +123,7 @@ export function About() {
       <h2>{t('about.data')}</h2>
       <p>{t('about.data.text', { date: DATA_INFO.checked })}</p>
       <p>
-        <a href={DATA_INFO.tierSource} target="_blank" rel="noreferrer">
-          {t('about.data.link')}
-        </a>
+        {t('about.data.link')} <SourceLinks />
       </p>
       <h2>{t('about.privacy')}</h2>
       <p>{t('about.privacy.text')}</p>

@@ -459,7 +459,51 @@ select {
 .work {
   display: grid;
   gap: 36px;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) minmax(0, 7fr);
+}
+.explain {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+.explain .picked {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+.explain :is(ol, ul) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.explain ol > li {
+  border-left: 4px solid var(--hot);
+  padding: 2px 0 2px 14px;
+  margin-top: 18px;
+}
+.explain ol > .not {
+  border-left: 4px dashed var(--soft);
+}
+.explain h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.explain ul li {
+  padding: 5px 0;
+}
+.explain ul li + li {
+  border-top: 1px solid var(--line);
+}
+.explain small {
+  display: block;
+  color: var(--soft);
+}
+.explain :is(.level-high, .level-check) {
+  border: 0;
+}
+.explain .level-high {
+  color: var(--hot-ink);
+}
+.explain code {
+  color: var(--soft);
 }
 .searches {
   list-style: none;
@@ -1056,7 +1100,28 @@ td.loss {
   color: var(--hot-ink);
 }
 
+@media (min-width: 1241px) {
+  .work .range {
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+  }
+  .work .range input {
+    grid-area: 2 / 1 / auto / -1;
+  }
+}
+@media (max-width: 1240px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .work > :first-child {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 1000px) {
+  .explain {
+    border-left: 0;
+    padding-left: 0;
+  }
   .bench,
   .work,
   .preview,
