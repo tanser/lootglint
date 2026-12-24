@@ -6,11 +6,13 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ### Added
 
-- Tablet search for two wanted mods together, listed first under Sell. For Expedition it pairs the additional Verisium Remnant with the additional Runic Modifier.
+- Tablet searches for pairs under Sell: two good mods of the tablet's own type, a good mod plus a map-wide bonus, and waystones plus a bonus for Irradiated tablets. For Expedition the first one pairs the additional Verisium Remnant with the additional Runic Modifier.
 - A panel to the right of the searches that lists every mod and condition the picked search looks for.
+- Tablet mods that were missing: four additional Abysses, an additional Abyss, Shrine or Strongbox, more Verisium from Remnants, and the larger Overseer rolls.
 
 ### Changed
 
+- Default mod values follow several guides for 1.0, with 0.5 guides where 1.0 has nothing yet. The About page links them all. Values you changed yourself stay as they are.
 - Searches can use `^` and `$` for the start and end of a line. "Monsters have X% increased Effectiveness" no longer lights up the Abyss pit mod.
 
 ## [0.2.0] - 2026-12-24

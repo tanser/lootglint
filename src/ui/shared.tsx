@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { type Item, judge } from '../core/item';
 import type { Settings } from '../core/types';
-import { TABLET_TYPES } from '../data/tablets';
+import { DATA_INFO, TABLET_TYPES } from '../data/tablets';
 import { type Key, t } from '../i18n';
 
 /** 1.50 becomes 1.5, and a rounded zero never shows a minus sign. */
@@ -93,6 +93,17 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       {state === 'ok' ? t('copied') : state === 'fail' ? t('copyFailed') : label}
     </button>
   );
+}
+
+export function SourceLinks() {
+  return DATA_INFO.sources.map((x, i) => (
+    <span key={x.url}>
+      {i > 0 && '; '}
+      <a href={x.url} target="_blank" rel="noreferrer">
+        {x.name}
+      </a>
+    </span>
+  ));
 }
 
 /** Tablet = notched slab, waystone = round stone, so the kinds differ by shape as well as colour. */

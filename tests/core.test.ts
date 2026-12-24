@@ -3,7 +3,7 @@ import { ALL_TYPES, buildSearches, DEFAULTS } from '../src/core/builder';
 import { explain } from '../src/core/explain';
 import { judge, parseItem } from '../src/core/item';
 import { atLeast, buildIndex, findFragments, MAX_LENGTH, searchMatches, splitToFit } from '../src/core/regex';
-import type { Settings } from '../src/core/types';
+import type { Mod, Settings } from '../src/core/types';
 import { SAMPLE_TABLETS, SAMPLE_WAYSTONES } from '../src/data/samples';
 import { TABLET_MODS } from '../src/data/tablets';
 import { WAYSTONE_MODS } from '../src/data/waystones';
@@ -81,6 +81,7 @@ describe('tablet searches', () => {
       [[remnant], false],
       [[runic], false],
       [[remnant, rares], false],
+      [[remnant, 'Monsters from Verisium Remnants drop 20% increased Verisium'], false],
     ] as const) {
       const item = `Rarity: Rare\nSample Relic\nExpedition Tablet\nAdds a Kalguuran Expedition to a Map\n${mods.join('\n')}`;
       expect([mods, searchMatches(pair.value, item), searchMatches(byHand, item)]).toEqual([mods, hit, hit]);
@@ -90,27 +91,37 @@ describe('tablet searches', () => {
     expect(mods(byHand)).toEqual([['type'], ['Expeditions '], ['Verisium Rem']]);
     expect(mods(pair.value)).toEqual([['Expeditions '], ['Verisium Rem'], ['type']]);
   });
-  it('finds every pair with a priority mod and no single mod', () => {
-    const pairs = buildSearches(set({})).filter((x) => x.id === 'sell-pair');
-    const lit = (...mods: string[]) =>
-      pairs.some((p) => searchMatches(p.value, `Rarity: Rare\n${mods.map(fill).join('\n')}`));
-    const known = ['ritual', 'expedition'];
+  it('pairs every lead with every partner and never lights up a single mod', () => {
+    const searches = buildSearches(set({}));
+    const lit = (id: string, ...mods: string[]) =>
+      searches.some((x) => x.id === id && searchMatches(x.value, `Rarity: Rare\n${mods.map(fill).join('\n')}`));
+    const isLead = (m: Mod) => m.tier === 'high' || !!m.lead;
     for (const type of ALL_TYPES) {
       const own = TABLET_MODS.filter((m) => m.type === type);
-      for (const a of own)
+      const only = own.some((m) => m.pair);
+      const partner = (m: Mod) => isLead(m) || (m.tier === 'check' && (!only || !!m.pair));
+      for (const a of own) {
         for (const b of own) {
-          const wanted = (m: (typeof own)[number]) => m.tier === 'check' && (!known.includes(type) || !!m.pair);
-          const hit =
-            a !== b && ((a.tier === 'high' && (b.tier === 'high' || wanted(b))) || (b.tier === 'high' && wanted(a)));
-          expect([a.id, b.id, lit(a.text[0]!, b.text[0]!)]).toEqual([a.id, b.id, hit]);
+          const hit = a !== b && ((isLead(a) && partner(b)) || (isLead(b) && partner(a)));
+          expect([a.id, b.id, lit('sell-pair', a.text[0]!, b.text[0]!)]).toEqual([a.id, b.id, hit]);
         }
+        for (const b of TABLET_MODS.filter((m) => m.type === 'any'))
+          expect([a.id, b.id, lit('sell-boost', a.text[0]!, b.text[0]!)]).toEqual([a.id, b.id, isLead(a) && !!b.boost]);
+      }
     }
+  });
+  it('keeps the Irradiated search to Irradiated tablets', () => {
+    const s = buildSearches(set({})).find((x) => x.id === 'sell-irradiated')!.value;
+    const mods = 'Monsters have 12% increased Effectiveness\n34% increased Quantity of Waystones found in Map';
+    expect(searchMatches(s, `Adds Irradiated to a Map\n${mods}`)).toBe(true);
+    expect(searchMatches(s, `Adds Vaal Beacons to a Map\n${mods}`)).toBe(false);
+    expect(searchMatches(s, 'Adds Irradiated to a Map\nMonsters have 12% increased Effectiveness')).toBe(false);
   });
   it('explains exactly the mods that were asked for', () => {
     for (const goal of ['sell', 'run', 'clean'] as const) {
       const s = set({ goal });
       const shown = buildSearches(s)
-        .filter((x) => x.id !== 'sell-pair')
+        .filter((x) => !['sell-pair', 'sell-boost', 'sell-irradiated'].includes(x.id))
         .flatMap((x) => explain(x.value, s))
         .flatMap((p) => p.traits.flatMap((x) => (x.kind === 'mod' ? [x.text] : [])));
       expect(shown.sort()).toEqual(

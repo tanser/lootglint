@@ -54,6 +54,6 @@ export function explain(search: string, s: Settings): Part[] {
     const hits = known.filter((k) => k.lines.some((l) => groupMatches(pattern, l))).map((k) => k.trait);
     // Every tablet of a type shows its name, so mods that repeat that name add nothing.
     const types = hits.filter((h) => h.kind === 'type');
-    return { code, negate, traits: types.length ? types : hits };
+    return { code, negate, traits: types.length && !negate ? types : hits };
   });
 }

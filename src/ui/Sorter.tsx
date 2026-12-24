@@ -5,13 +5,13 @@ import { parseItem } from '../core/item';
 import { MAX_LENGTH, searchMatches } from '../core/regex';
 import type { Goal, SearchString, Settings, Tier } from '../core/types';
 import { SAMPLE_TABLETS, SAMPLE_WAYSTONES } from '../data/samples';
-import { DATA_INFO, TABLET_MODS, TABLET_TYPES } from '../data/tablets';
+import { TABLET_MODS, TABLET_TYPES } from '../data/tablets';
 import { WAYSTONE_MODS, WAYSTONE_STATS } from '../data/waystones';
 import { type Key, t } from '../i18n';
 import { SITE } from '../tools';
 import { usePrices } from './prices';
 import { go, PREVIEW } from './router';
-import { Choice, CopyButton, Glyph, Range, type SorterProps, VerdictView } from './shared';
+import { Choice, CopyButton, Glyph, Range, type SorterProps, SourceLinks, VerdictView } from './shared';
 import { clean, type Saved, toCode } from './store';
 
 const GOALS: Goal[] = ['sell', 'run', 'clean'];
@@ -179,10 +179,7 @@ function ModValues({ s, set }: SorterProps) {
     <section>
       <h2>{t('values.open')}</h2>
       <p className="hint">
-        {t('values.help')}{' '}
-        <a href={DATA_INFO.tierSource} target="_blank" rel="noreferrer">
-          games.gg
-        </a>
+        {t('values.help')} <SourceLinks />
       </p>
       {(['any', ...ALL_TYPES] as const).map((type) => (
         <details key={type}>
