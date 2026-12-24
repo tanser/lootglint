@@ -1,0 +1,64 @@
+# Lootglint
+
+[![CI](https://github.com/tanser/lootglint/actions/workflows/ci.yml/badge.svg)](https://github.com/tanser/lootglint/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+An open source endgame toolkit for Path of Exile 2. It writes stash searches that show which tablets and waystones to sell, run or throw out, and gives a verdict on a pasted item.
+
+> **Early version.** The searches pass the tests here but have not been tried in the game yet. Check an item before you throw it out.
+
+## What it does
+
+- **Sell, Run or Clean up:** pick a goal and paste the search into your stash. Each search fits the game's 250 characters.
+- **Check one item:** copy an item in the game with Ctrl+C and paste it to see why it is worth keeping.
+- **Your own values:** change what a mod is worth and every search follows.
+
+It runs in the browser, needs no account and never touches the game.
+
+## Run it
+
+You need Node.js 22.12 or newer.
+
+```
+npm ci
+npm run dev            # local site
+npm run check          # lint, types, tests and build
+npm run build:preview  # one HTML file in dist-preview/
+```
+
+## Layout
+
+| Path       | Contents                                                               |
+| ---------- | ---------------------------------------------------------------------- |
+| `src/core` | Search builder, item reader and verdicts. No interface code            |
+| `src/data` | Mod texts, default values and sample items. Update these after a patch |
+| `src/i18n` | Interface texts, one file per language                                 |
+| `src/ui`   | React interface                                                        |
+| `worker`   | Price service for Cloudflare Workers                                   |
+| `tests`    | Tests                                                                  |
+
+## After a game patch
+
+1. Edit the mod texts and tiers in `src/data/tablets.ts` and `src/data/waystones.ts`.
+2. Update `DATA_INFO`.
+3. Run `npm run check`.
+
+## Prices
+
+Prices are optional. Deploy the worker with `npx wrangler deploy` from `worker`, then build the site with `VITE_PRICE_API` set to the worker's address. The worker has only been tested with made-up responses.
+
+## Known limits
+
+- English game client only.
+- "Monsters have X% increased Effectiveness" cannot be told apart from the Abyss pit modifier by a search. The item check tells them apart.
+- Default values come from a farming guide, not from sales. poe.ninja prices tablets by type and rarity, not by mod.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful report right now is an item that a search gets wrong. Report security problems [privately](SECURITY.md).
+
+## License
+
+[MIT](LICENSE). See also the [third-party notices](THIRD_PARTY_NOTICES.md).
+
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

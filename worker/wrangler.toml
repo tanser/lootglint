@@ -1,0 +1,8 @@
+name = "lootglint-prices"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# CONTACT is sent to poe.ninja in the User-Agent. ALLOWED_ORIGIN is the only site that may read the prices.
+CONTACT = "https://github.com/tanser/lootglint"
+ALLOWED_ORIGIN = "https://lootglint.com"

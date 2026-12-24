@@ -1,0 +1,34 @@
+name: Wrong or missing match
+description: A search lights up the wrong item, misses one, or a pasted item gets the wrong verdict.
+labels: [game-data]
+body:
+  - type: textarea
+    id: search
+    attributes:
+      label: The search you pasted
+      render: text
+  - type: textarea
+    id: item
+    attributes:
+      label: The item text
+      description: Point at the item in the game, press Ctrl+C and paste it here. Remove the price note if you want to keep it private.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      options:
+        - It lit up but should not
+        - It did not light up but should
+        - The verdict is wrong
+    validations:
+      required: true
+  - type: input
+    id: patch
+    attributes:
+      label: Game patch
+      placeholder: 1.0.1
+    validations:
+      required: true
