@@ -115,6 +115,7 @@
   "about.code": "Read the code on GitHub",
   "notFound.title": "This page does not exist",
   "notFound.text": "The link may be old. All tools are on the home page.",
+  "footer.version": "Version {version}",
   "footer.credit": "Made by the community with Claude. Open source, MIT License.",
   "values.open": "Change what each mod is worth"
 }

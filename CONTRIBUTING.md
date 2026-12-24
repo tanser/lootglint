@@ -20,6 +20,12 @@ npm run dev
 
 Nobody can push to `main`, the maintainer included. A pull request is merged once the `check` job passes and its conversations are resolved. It is squashed into one commit, so its title becomes the commit message.
 
+### Titles
+
+Titles follow [Conventional Commits](https://www.conventionalcommits.org/), and CI checks them: `feat: add Turkish`, `fix: match rare Abyss tablets`, `data: update tiers for 1.0.2`. The types are `feat`, `fix`, `data`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and `revert`. Add `!` before the colon if players lose something they rely on.
+
+Add a line under `Unreleased` in `CHANGELOG.md` if players will notice the change. The maintainer raises the version in a separate pull request, as described in [Releasing](docs/releasing.md).
+
 ## Rules for the tool
 
 Lootglint has to stay within [Grinding Gear Games' developer policy](https://www.pathofexile.com/developer/docs). We do not accept changes that:

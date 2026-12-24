@@ -4,6 +4,10 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-24
+
+First public version. The searches pass the automated tests but have not been tried in the game yet.
+
 ### Added
 
 - Stash searches for tablets and waystones: Sell, Run and Clean up.
@@ -12,4 +16,7 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 - Editable mod values, saved setups and share links.
 - Home page, a navigation shared by all tools and an address for each tool.
 - About page: how the tools decide, where the data comes from and who makes them.
-- Price service for poe.ninja data. Not deployed yet.
+- Price service for poe.ninja data. Not connected to the site yet.
+
+[Unreleased]: https://github.com/tanser/lootglint/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/tanser/lootglint/releases/tag/v0.1.0

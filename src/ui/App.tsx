@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { version } from '../../package.json';
 import { DEFAULTS } from '../core/builder';
 import type { Settings } from '../core/types';
 import { t } from '../i18n';
@@ -15,6 +16,9 @@ const Footer = () => (
       {t('footer.credit')} <Link to="about">{t('nav.about')}</Link>{' '}
       <a href={REPO} target="_blank" rel="noreferrer">
         {t('nav.github')}
+      </a>{' '}
+      <a href={`${REPO}/releases/tag/v${version}`} target="_blank" rel="noreferrer">
+        {t('footer.version', { version })}
       </a>
     </p>
     <p>{t('footer.legal')}</p>
