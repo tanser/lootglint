@@ -23,8 +23,8 @@ export const TABLET_TYPES: Record<TabletType, { name: string; marker: string }> 
 /**
  * `#` stands for a rolled number. Several texts on one mod are wordings of the same mod.
  * tier: high = priority roll, check = supporting roll, low = no known demand.
- * pair: the supporting roll players pay for next to the priority roll of the same type. Checked by the
- * maintainer on 2026-12-24 (1.0.1): Expedition in the stash, Ritual on the trade site.
+ * pair: the supporting roll to look for next to the priority roll of the same type. Picked by the
+ * maintainer on 2026-12-24 (1.0.1): Expedition in the stash, Ritual from asking prices on the trade site.
  */
 export const TABLET_MODS: Mod[] = [
   // Any tablet
