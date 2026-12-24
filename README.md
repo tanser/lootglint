@@ -28,14 +28,15 @@ npm run build:preview  # one HTML file in dist-preview/
 
 ## Layout
 
-| Path       | Contents                                                               |
-| ---------- | ---------------------------------------------------------------------- |
-| `src/core` | Search builder, item reader and verdicts. No interface code            |
-| `src/data` | Mod texts, default values and sample items. Update these after a patch |
-| `src/i18n` | Interface texts, one file per language                                 |
-| `src/ui`   | React interface                                                        |
-| `worker`   | Price service for Cloudflare Workers                                   |
-| `tests`    | Tests                                                                  |
+| Path           | Contents                                                               |
+| -------------- | ---------------------------------------------------------------------- |
+| `src/tools.ts` | List of pages. Home, navigation, titles and sitemap are built from it  |
+| `src/core`     | Search builder, item reader and verdicts. No interface code            |
+| `src/data`     | Mod texts, default values and sample items. Update these after a patch |
+| `src/i18n`     | Interface texts, one file per language                                 |
+| `src/ui`       | React interface                                                        |
+| `worker`       | Price service for Cloudflare Workers                                   |
+| `tests`        | Tests                                                                  |
 
 ## After a game patch
 
@@ -56,6 +57,10 @@ Prices are optional. Deploy the worker with `npx wrangler deploy` from `worker`,
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful report right now is an item that a search gets wrong. Report security problems [privately](SECURITY.md).
+
+## Who makes it
+
+Lootglint is run by [tanser](https://github.com/tanser). Claude, the AI model made by Anthropic, designed the interface and wrote the code (Claude Opus 5.6). Changes go through public pull requests and automated tests. Anthropic does not run or endorse this project.
 
 ## License
 
