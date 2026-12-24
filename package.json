@@ -1,6 +1,6 @@
 {
   "name": "lootglint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Endgame toolkit for Path of Exile 2: stash searches for tablets and waystones, and a craft-to-sell planner.",
   "license": "MIT",

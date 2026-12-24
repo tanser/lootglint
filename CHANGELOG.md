@@ -4,6 +4,8 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Added
 
 - Pair searches for tablets under Sell, sorted by price: from 6 div, from 2 div and from 1 div. The pairs and prices were read by hand on the official trade site on the night of 2026-12-24 (patch 1.0.1) for all eight tablet types.
@@ -51,7 +53,8 @@ First public version. The searches pass the automated tests but have not been tr
 - About page: how the tools decide, where the data comes from and who makes them.
 - Price service for poe.ninja data. Not connected to the site yet.
 
-[Unreleased]: https://github.com/tanser/lootglint/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/tanser/lootglint/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/tanser/lootglint/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/tanser/lootglint/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/tanser/lootglint/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/tanser/lootglint/releases/tag/v0.1.0
