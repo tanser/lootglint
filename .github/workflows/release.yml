@@ -64,5 +64,7 @@ jobs:
   deploy:
     needs: [version, release]
     uses: ./.github/workflows/deploy.yml
+    # Without this the called workflow gets an empty token from the production environment.
+    secrets: inherit
     with:
       tag: ${{ needs.version.outputs.tag }}
