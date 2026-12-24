@@ -1,5 +1,6 @@
 import { TABLET_MODS, TABLET_NOISE, TABLET_TYPES } from '../data/tablets';
 import { WAYSTONE_MODS, WAYSTONE_NOISE, WAYSTONE_STATS } from '../data/waystones';
+import { pairGroups } from './pairs';
 import {
   anyOf,
   atLeast,
@@ -43,35 +44,6 @@ export const tierOf = (mod: Mod, tiers: Settings['tiers']): Tier => tiers[mod.id
 
 const make = (id: string, value: string): SearchString => ({ id, value, fits: value.length <= MAX_LENGTH });
 
-type Pairing = { first: Mod[]; second: Mod[] };
-
-/**
- * Tablets with two wanted mods of their own type, one of them a lead. Mods of different types never
- * share a tablet, so one search can hold every type. A search cannot count to two, so the leads are
- * split in two groups several times (by the bits of their number) until every two leads were apart once.
- */
-function pairings(s: Settings): Pairing[] {
-  const out: Pairing[] = [];
-  for (const type of s.types) {
-    const wanted = TABLET_MODS.filter((m) => m.type === type && tierOf(m, s.tiers) !== 'low');
-    const leads = wanted.filter((m) => isLead(m, s));
-    const others = wanted.filter((m) => !leads.includes(m));
-    // Where one partner is known to sell, others count only if the player raised them.
-    const partners = others.some((m) => m.pair) ? others.filter((m) => m.pair || s.tiers[m.id]) : others;
-    for (let bit = 0; leads.length > 2 ** bit - 1; bit++) {
-      const first = leads.filter((_, i) => !((i >> bit) & 1));
-      const second = [...leads.filter((_, i) => (i >> bit) & 1), ...partners];
-      if (!first.length || !second.length) continue;
-      const group = out[bit] ?? { first: [], second: [] };
-      out[bit] = group;
-      group.first.push(...first);
-      group.second.push(...second);
-    }
-  }
-  return out.filter(Boolean);
-}
-const isLead = (m: Mod, s: Settings) => tierOf(m, s.tiers) === 'high' || !!m.lead;
-
 function tabletSearches(s: Settings): SearchString[] {
   if (!s.types.length) return [];
   const mods = TABLET_MODS.filter((m) => m.type === 'any' || s.types.includes(m.type));
@@ -106,37 +78,22 @@ function tabletSearches(s: Settings): SearchString[] {
     ]).map((v) => make('clean', v));
   }
   if (s.goal === 'run') return wanted('run', 'high', 'check');
-  const both = (id: string, { first, second }: Pairing, extra: string[]) =>
-    first.length && second.length
-      ? longestThatFits((min) => {
-          const find = (list: Mod[]) =>
-            fragments(
-              tabletIndex,
-              list.flatMap((m) => m.text),
-              min,
-            );
-          return splitToFit(find(first), [anyOf(find(second)), ...extra]);
-        }).map((v) => make(id, v))
-      : [];
-  const wantedNow = mods.filter((m) => tierOf(m, s.tiers) !== 'low');
-  const boosts = wantedNow.filter((m) => m.boost);
-  const pairs = [
-    ...pairings(s).flatMap((p) => both('sell-pair', p, rest)),
-    ...both('sell-boost', { first: wantedNow.filter((m) => m.type !== 'any' && isLead(m, s)), second: boosts }, rest),
-    // Irradiated tablets have no mods of their own, so guides build them around waystones.
-    ...(s.types.includes('irradiated')
-      ? both('sell-irradiated', { first: wantedNow.filter((m) => m.id === 'any-waystones'), second: boosts }, [
-          anyOf(markers(['irradiated'])),
-          ...uses,
-        ])
-      : []),
-  ];
-  return [
-    ...pairs,
-    ...wanted('sell-high', 'high'),
-    ...wanted('sell-check', 'check'),
-    make('sell-normal', ['"y: norm"', ...rest].join(' ')),
-  ];
+  const find = (list: Mod[], min: number) =>
+    fragments(
+      tabletIndex,
+      list.flatMap((m) => m.text),
+      min,
+    );
+  const pairs = pairGroups(s).flatMap((g) =>
+    longestThatFits((min) =>
+      splitToFit(find(g.first, min), [
+        anyOf(find(g.second, min)),
+        ...(g.type ? [anyOf(markers([g.type]))] : []),
+        ...uses,
+      ]),
+    ).map((v) => make(`sell-${g.band}`, v)),
+  );
+  return [...pairs, ...wanted('sell-high', 'high'), make('sell-normal', ['"y: norm"', ...rest].join(' '))];
 }
 
 function waystoneSearches(s: Settings): SearchString[] {

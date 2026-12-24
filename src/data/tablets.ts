@@ -5,7 +5,7 @@ import otherTexts from './other-tablet-texts.json';
 export const DATA_INFO = {
   patch: '1.0.1',
   checked: '2026-12-24',
-  /** Guides for 1.0 first. The 0.5 guides only fill gaps, because their prices are from older leagues. */
+  /** Used for mods that were not checked on the trade site. The 0.5 guide only fills gaps. */
   sources: [
     {
       name: 'GAMES.GG, 1.0',
@@ -16,10 +16,6 @@ export const DATA_INFO = {
     {
       name: 'AKRPG, 0.5',
       url: 'https://www.akrpg.com/news/1064--poe-2-precursor-tablets-guide-best-mods-price-reroll--farm-strategy',
-    },
-    {
-      name: 'MMOEXP, 0.5',
-      url: 'https://www.mmoexp.com/News/path-of-exile-2-tablet-farming-guide-how-i-made-500-divines-in-a-single-day.html',
     },
   ],
 };
@@ -38,11 +34,8 @@ export const TABLET_TYPES: Record<TabletType, { name: string; marker: string }> 
 
 /**
  * `#` stands for a rolled number. Several texts on one mod are wordings of the same mod.
- * tier: high = can sell on its own, check = supporting roll, low = no known demand.
- * lead: worth little alone, but guides name it as the base of a good pair. Every high mod is a lead too.
- * boost: map-wide bonus that raises the price of a good mod on any tablet.
- * pair: the only partner of its type that counts in a pair. For Expedition it comes from the maintainer's
- * own stash search (2026-12-24, 1.0.1).
+ * tier: high = sells on its own, check = supporting roll that needs a partner, low = no known demand.
+ * What sells together is in pairs.ts.
  */
 export const TABLET_MODS: Mod[] = [
   // Any tablet
@@ -50,37 +43,32 @@ export const TABLET_MODS: Mod[] = [
     id: 'any-random-mod',
     type: 'any',
     tier: 'check',
-    boost: true,
     text: ['Map has # additional random Modifiers', 'Map has # additional random Modifier'],
   },
   {
     id: 'any-rogue-exile',
     type: 'any',
     tier: 'check',
-    boost: true,
     text: ['Map is inhabited by # additional Rogue Exiles', 'Map is inhabited by # additional Rogue Exile'],
   },
   {
     id: 'any-effectiveness',
     type: 'any',
     tier: 'check',
-    boost: true,
     text: ['Monsters have #% increased Effectiveness'],
   },
   {
     id: 'any-rare-monsters',
     type: 'any',
     tier: 'check',
-    boost: true,
     text: ['Map has #% increased number of Rare Monsters'],
   },
-  { id: 'any-monster-rarity', type: 'any', tier: 'check', boost: true, text: ['Map has #% increased Monster Rarity'] },
+  { id: 'any-monster-rarity', type: 'any', tier: 'check', text: ['Map has #% increased Monster Rarity'] },
   { id: 'any-waystones', type: 'any', tier: 'check', text: ['#% increased Quantity of Waystones found in Map'] },
   {
     id: 'any-item-rarity',
     type: 'any',
-    tier: 'check',
-    boost: true,
+    tier: 'low',
     text: ['#% increased Rarity of Items found in Map'],
   },
   { id: 'any-pack-size', type: 'any', tier: 'low', text: ['#% increased Pack Size in Map'] },
@@ -119,7 +107,6 @@ export const TABLET_MODS: Mod[] = [
     id: 'ritual-omens',
     type: 'ritual',
     tier: 'check',
-    lead: true,
     text: ['Ritual Favours in Map have #% increased chance to be Omens'],
   },
   {
@@ -169,11 +156,14 @@ export const TABLET_MODS: Mod[] = [
   {
     id: 'breach-stabilised',
     type: 'breach',
-    tier: 'high',
-    text: [
-      'Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised',
-      'Unstable Breaches in Map spawn an additional Rare Monster when Stabilised',
-    ],
+    tier: 'check',
+    text: ['Unstable Breaches in Map spawn # additional Rare Monsters when Stabilised'],
+  },
+  {
+    id: 'breach-stabilised-one',
+    type: 'breach',
+    tier: 'check',
+    text: ['Unstable Breaches in Map spawn an additional Rare Monster when Stabilised'],
   },
   {
     id: 'breach-rare-effect',
@@ -185,7 +175,6 @@ export const TABLET_MODS: Mod[] = [
     id: 'breach-hiveblood',
     type: 'breach',
     tier: 'check',
-    lead: true,
     text: ['#% increased Quantity of Hiveblood found in Map'],
   },
   { id: 'breach-wombgifts', type: 'breach', tier: 'check', text: ['#% increased Quantity of Wombgifts found in Map'] },
@@ -216,20 +205,20 @@ export const TABLET_MODS: Mod[] = [
   {
     id: 'abyss-four',
     type: 'abyss',
-    tier: 'high',
+    tier: 'check',
     text: ['Map has #% chance to contain four additional Abysses', 'Map contains four additional Abysses'],
   },
   { id: 'abyss-additional', type: 'abyss', tier: 'low', text: ['Map contains an additional Abyss'] },
   {
     id: 'abyss-depths',
     type: 'abyss',
-    tier: 'high',
+    tier: 'check',
     text: ['Abysses in Map have #% increased chance to lead to an Abyssal Depths'],
   },
   {
     id: 'abyss-pit-effect',
     type: 'abyss',
-    tier: 'high',
+    tier: 'check',
     text: [
       'Abyssal Monsters have #% increased Effectiveness for each closed Pit, up to 100%',
       'Abyssal Monsters in Map have increased Difficulty and Reward for each closed Pit',
@@ -266,14 +255,12 @@ export const TABLET_MODS: Mod[] = [
     id: 'delirium-splinters',
     type: 'delirium',
     tier: 'check',
-    lead: true,
     text: ['#% increased Stack size of Simulacrum Splinters found in Map'],
   },
   {
     id: 'delirium-mirrors',
     type: 'delirium',
     tier: 'check',
-    lead: true,
     text: ['Delirium Fog in Map spawns #% increased Fracturing Mirrors'],
   },
   {
@@ -316,7 +303,6 @@ export const TABLET_MODS: Mod[] = [
     id: 'expedition-runic-mod',
     type: 'expedition',
     tier: 'check',
-    pair: true,
     text: ['Verisium Remnants have #% chance to add an additional Runic Modifier in Map'],
   },
   {
@@ -360,8 +346,8 @@ export const TABLET_MODS: Mod[] = [
   },
   {
     id: 'temple-unique-mod',
-    type: 'temple',
-    tier: 'high',
+    type: 'any',
+    tier: 'check',
     text: ['Unique Monsters have # additional Rare Modifiers', 'Unique Monsters have # additional Rare Modifier'],
   },
   {
@@ -394,7 +380,6 @@ export const TABLET_MODS: Mod[] = [
     id: 'overseer-experience',
     type: 'overseer',
     tier: 'check',
-    lead: true,
     text: ['Map Bosses grant #% increased Experience'],
   },
   {

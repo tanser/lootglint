@@ -9,10 +9,9 @@ export type Mod = {
   type: TabletType | 'any';
   tier: Tier;
   text: string[];
-  lead?: true;
-  boost?: true;
-  pair?: true;
 };
+
+export type Pair = { type: TabletType; mods: [string, string]; ask: number };
 
 export type Settings = {
   goal: Goal;

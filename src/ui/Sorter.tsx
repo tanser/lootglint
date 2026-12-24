@@ -5,7 +5,7 @@ import { parseItem } from '../core/item';
 import { MAX_LENGTH, searchMatches } from '../core/regex';
 import type { Goal, SearchString, Settings, Tier } from '../core/types';
 import { SAMPLE_TABLETS, SAMPLE_WAYSTONES } from '../data/samples';
-import { TABLET_MODS, TABLET_TYPES } from '../data/tablets';
+import { DATA_INFO, TABLET_MODS, TABLET_TYPES } from '../data/tablets';
 import { WAYSTONE_MODS, WAYSTONE_STATS } from '../data/waystones';
 import { type Key, t } from '../i18n';
 import { SITE } from '../tools';
@@ -181,28 +181,30 @@ function ModValues({ s, set }: SorterProps) {
       <p className="hint">
         {t('values.help')} <SourceLinks />
       </p>
-      {(['any', ...ALL_TYPES] as const).map((type) => (
-        <details key={type}>
-          <summary>{type === 'any' ? t('values.any') : TABLET_TYPES[type].name}</summary>
-          {TABLET_MODS.filter((m) => m.type === type).map((m) => (
-            <label className="mod" key={m.id} htmlFor={`mod-${m.id}`}>
-              <span>{m.text[0]!.replace(/#/g, 'X')}</span>
-              <select
-                id={`mod-${m.id}`}
-                className={`level-${tierOf(m, s.tiers)}`}
-                value={tierOf(m, s.tiers)}
-                onChange={(e) => set({ tiers: { ...s.tiers, [m.id]: e.target.value as Tier } })}
-              >
-                {TIERS.map((x) => (
-                  <option key={x} value={x}>
-                    {t(`level.${x}`)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ))}
-        </details>
-      ))}
+      {(['any', ...ALL_TYPES] as const)
+        .filter((type) => TABLET_MODS.some((m) => m.type === type))
+        .map((type) => (
+          <details key={type}>
+            <summary>{type === 'any' ? t('values.any') : TABLET_TYPES[type].name}</summary>
+            {TABLET_MODS.filter((m) => m.type === type).map((m) => (
+              <label className="mod" key={m.id} htmlFor={`mod-${m.id}`}>
+                <span>{m.text[0]!.replace(/#/g, 'X')}</span>
+                <select
+                  id={`mod-${m.id}`}
+                  className={`level-${tierOf(m, s.tiers)}`}
+                  value={tierOf(m, s.tiers)}
+                  onChange={(e) => set({ tiers: { ...s.tiers, [m.id]: e.target.value as Tier } })}
+                >
+                  {TIERS.map((x) => (
+                    <option key={x} value={x}>
+                      {t(`level.${x}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </details>
+        ))}
       <button type="button" className="second" onClick={() => set({ tiers: {} })}>
         {t('values.reset')}
       </button>
@@ -333,6 +335,9 @@ export function Sorter({
             </ol>
           ) : (
             <p className="warn">{t('search.empty')}</p>
+          )}
+          {tablet && s.goal === 'sell' && (
+            <p className="note">{t('prices.asked', { date: DATA_INFO.checked, patch: DATA_INFO.patch })}</p>
           )}
           <p className="note">{t('untested')}</p>
         </div>
