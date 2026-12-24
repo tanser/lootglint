@@ -24,6 +24,34 @@ export const tierOf = (mod: Mod, tiers: Settings['tiers']): Tier => tiers[mod.id
 
 const make = (id: string, value: string): SearchString => ({ id, value, fits: value.length <= MAX_LENGTH });
 
+/**
+ * Tablets with a priority mod and a second wanted mod of their own type. Mods of different types
+ * never share a tablet, so one search can hold the pairs of every type. The rounds cover types with
+ * several priority mods: round i pairs the i-th one with the later ones and the supporting mods.
+ */
+function pairRounds(s: Settings): { first: string[]; second: string[] }[] {
+  const types = s.types.map((type) => {
+    const mods = TABLET_MODS.filter((m) => m.type === type);
+    const check = mods.filter((m) => tierOf(m, s.tiers) === 'check');
+    // Where a pair is known to sell, other supporting mods count only if the player raised them.
+    const known = check.some((m) => m.pair);
+    return {
+      high: mods.filter((m) => tierOf(m, s.tiers) === 'high'),
+      partners: known ? check.filter((m) => m.pair || s.tiers[m.id]) : check,
+    };
+  });
+  const rounds = Math.max(0, ...types.map((x) => x.high.length));
+  return Array.from({ length: rounds }, (_, i) => {
+    const pairs = types
+      .map((x) => ({ first: x.high[i], second: [...x.high.slice(i + 1), ...x.partners] }))
+      .filter((x) => x.first && x.second.length);
+    return {
+      first: pairs.flatMap((x) => x.first!.text),
+      second: pairs.flatMap((x) => x.second.flatMap((m) => m.text)),
+    };
+  }).filter((x) => x.first.length);
+}
+
 function tabletSearches(s: Settings): SearchString[] {
   if (!s.types.length) return [];
   const mods = TABLET_MODS.filter((m) => m.type === 'any' || s.types.includes(m.type));
@@ -53,7 +81,13 @@ function tabletSearches(s: Settings): SearchString[] {
     ]).map((v) => make('clean', v));
   }
   if (s.goal === 'run') return wanted('run', 'high', 'check');
+  const pairs = pairRounds(s).flatMap(({ first, second }) =>
+    longestThatFits((min) =>
+      splitToFit(findFragments(tabletIndex, first, min), [anyOf(findFragments(tabletIndex, second, min)), ...rest]),
+    ).map((v) => make('sell-pair', v)),
+  );
   return [
+    ...pairs,
     ...wanted('sell-high', 'high'),
     ...wanted('sell-check', 'check'),
     make('sell-normal', ['"y: norm"', ...rest].join(' ')),

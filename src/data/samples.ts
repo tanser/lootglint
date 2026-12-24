@@ -83,6 +83,7 @@ export const SAMPLE_TABLETS = [
     'Rare',
     9,
     'Expeditions have 60% Surpassing chance to contain an additional Verisium Remnant',
+    'Verisium Remnants have 35% chance to add an additional Runic Modifier in Map',
     'Map has 17% increased Monster Rarity',
   ),
   tablet(

@@ -5,11 +5,14 @@ const MAX_FRAGMENT = 26;
 
 export const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Index of every usable substring to the lines that contain it. */
+/**
+ * Index of every usable substring to the lines that contain it. Lines are stored between ^ and $,
+ * because the search box checks an item line by line and accepts both anchors.
+ */
 export type FragmentIndex = { lines: string[]; map: Map<string, Set<number>> };
 
 export function buildIndex(texts: string[]): FragmentIndex {
-  const lines = [...new Set(texts.map((t) => t.toLowerCase()))];
+  const lines = [...new Set(texts.map((t) => `^${t.toLowerCase()}$`))];
   const map = new Map<string, Set<number>>();
   lines.forEach((line, i) => {
     // Rolled numbers differ per item, so a fragment never spans one.
@@ -30,8 +33,7 @@ export function buildIndex(texts: string[]): FragmentIndex {
 
 /**
  * Fallback for a line whose wording is part of a longer line: spans the rolled number and
- * accepts the fewest extra lines. Example: "Monsters have 12% increased Effectiveness" also
- * sits inside the Abyss pit modifier, and no search text can tell the two apart.
+ * accepts the fewest extra lines.
  */
 function closestFragment(index: FragmentIndex, line: string, want: Set<number>): string {
   let best = line;
@@ -47,11 +49,14 @@ function closestFragment(index: FragmentIndex, line: string, want: Set<number>):
   return best;
 }
 
-const toRegex = (fragment: string) => fragment.split('#').map(escapeRegex).join('\\d+');
+const anchored = (f: string) => f.startsWith('^') || f.endsWith('$');
+
+const toRegex = (fragment: string) =>
+  fragment.split('#').map(escapeRegex).join('\\d+').replace(/^\\\^/, '^').replace(/\\\$$/, '$');
 
 /** Short patterns that together match every target line and, where the wording allows, no other line in the index. */
 export function findFragments(index: FragmentIndex, targets: string[], minLength = MIN_FRAGMENT): string[] {
-  const want = new Set(targets.map((t) => index.lines.indexOf(t.toLowerCase())));
+  const want = new Set(targets.map((t) => index.lines.indexOf(`^${t.toLowerCase()}$`)));
   if (want.has(-1)) throw new Error('Target text is not in the index');
   const usable: [string, number[]][] = [];
   for (const [f, hits] of index.map) {
@@ -66,7 +71,8 @@ export function findFragments(index: FragmentIndex, targets: string[], minLength
     let bestScore = 0;
     for (const [f, hits] of usable) {
       const gain = hits.filter((i) => left.has(i)).length;
-      const score = gain / (escapeRegex(f).length + 1);
+      // Anchors are used only where they tell lines apart or save space.
+      const score = gain / (escapeRegex(f).length + (anchored(f) ? 2 : 1));
       if (score > bestScore) [best, bestScore] = [f, score];
     }
     if (!best) best = closestFragment(index, index.lines[[...left][0]!]!, want);
@@ -125,14 +131,16 @@ export function splitToFit(parts: string[], rest: string[] = []): string[] {
   return out;
 }
 
+/** The quoted groups of a search. */
+export const searchGroups = (search: string) =>
+  [...search.matchAll(/"(!?)([^"]*)"/g)].map((m) => ({ code: m[0], negate: m[1] === '!', pattern: m[2]! }));
+
+export const groupMatches = (pattern: string, text: string) => new RegExp(pattern, 'im').test(text);
+
 /**
  * Our model of the in-game search: quoted groups must all match, "!" negates its whole group,
- * letter case is ignored and "." stays on one line.
+ * letter case is ignored, "." stays on one line, and ^ and $ are the ends of a line.
  */
 export function searchMatches(search: string, itemText: string): boolean {
-  const groups = [...search.matchAll(/"([^"]*)"/g)].map((m) => m[1]!);
-  return groups.every((g) => {
-    const negate = g.startsWith('!');
-    return new RegExp(negate ? g.slice(1) : g, 'i').test(itemText) !== negate;
-  });
+  return searchGroups(search).every((g) => groupMatches(g.pattern, itemText) !== g.negate);
 }

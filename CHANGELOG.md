@@ -4,6 +4,15 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- Tablet search for two wanted mods together, listed first under Sell. For Expedition it pairs the additional Verisium Remnant with the additional Runic Modifier.
+- A panel to the right of the searches that lists every mod and condition the picked search looks for.
+
+### Changed
+
+- Searches can use `^` and `$` for the start and end of a line. "Monsters have X% increased Effectiveness" no longer lights up the Abyss pit mod.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

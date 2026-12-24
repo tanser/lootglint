@@ -1,8 +1,9 @@
 import { type FormEvent, useMemo, useState } from 'react';
 import { ALL_STATS, ALL_TYPES, buildSearches, tierOf } from '../core/builder';
+import { explain, type Trait } from '../core/explain';
 import { parseItem } from '../core/item';
 import { MAX_LENGTH, searchMatches } from '../core/regex';
-import type { Goal, SearchString, Tier } from '../core/types';
+import type { Goal, SearchString, Settings, Tier } from '../core/types';
 import { SAMPLE_TABLETS, SAMPLE_WAYSTONES } from '../data/samples';
 import { DATA_INFO, TABLET_MODS, TABLET_TYPES } from '../data/tablets';
 import { WAYSTONE_MODS, WAYSTONE_STATS } from '../data/waystones';
@@ -117,6 +118,59 @@ function SearchCard({ x, active, onPick }: { x: SearchString; active: boolean; o
       <code>{x.value}</code>
       {x.fits ? <CopyButton text={x.value} label={t('copy')} /> : <p className="warn">{t('search.tooLong')}</p>}
     </li>
+  );
+}
+
+function TraitText({ x }: { x: Trait }) {
+  if (x.kind !== 'mod') return <span>{t(`explain.${x.kind}`, { x: x.text })}</span>;
+  return (
+    <>
+      <span>{x.text.replace(/#/g, 'X')}</span>
+      {x.tier && (
+        <small>
+          {x.type === 'any' ? t('values.any') : TABLET_TYPES[x.type!].name}
+          {', '}
+          <b className={`level-${x.tier}`}>{t(`level.${x.tier}`)}</b>
+        </small>
+      )}
+    </>
+  );
+}
+
+function Explain({ x, s }: { x: SearchString; s: Settings }) {
+  const parts = useMemo(() => explain(x.value, s), [x.value, s]);
+  return (
+    <aside className="explain" aria-live="polite">
+      <h2>{t('explain')}</h2>
+      <p className="picked">{t(`search.${x.id}` as Key)}</p>
+      <p className="hint">
+        {parts.length > 1 && `${t('explain.every')} `}
+        {t('explain.help')}
+      </p>
+      <ol>
+        {parts.map((p) => {
+          const n = p.traits.length;
+          return (
+            <li key={p.code} className={p.negate ? 'not' : ''}>
+              <h3>
+                {p.negate
+                  ? t(n > 1 ? 'explain.not' : 'explain.not1', { n })
+                  : t(n > 1 ? 'explain.any' : 'explain.all', { n })}
+              </h3>
+              <ul>
+                {p.traits.map((trait) => (
+                  <li key={trait.kind + trait.text}>
+                    <TraitText x={trait} />
+                  </li>
+                ))}
+                {!n && <li>{t('explain.nothing')}</li>}
+              </ul>
+              <code>{p.code}</code>
+            </li>
+          );
+        })}
+      </ol>
+    </aside>
   );
 }
 
@@ -285,6 +339,7 @@ export function Sorter({
           )}
           <p className="note">{t('untested')}</p>
         </div>
+        {active && <Explain x={active} s={s} />}
       </div>
 
       <section className="preview">

@@ -23,6 +23,8 @@ export const TABLET_TYPES: Record<TabletType, { name: string; marker: string }> 
 /**
  * `#` stands for a rolled number. Several texts on one mod are wordings of the same mod.
  * tier: high = priority roll, check = supporting roll, low = no known demand.
+ * pair: the supporting roll players pay for next to the priority roll of the same type. Checked by the
+ * maintainer on 2026-12-24 (1.0.1): Expedition in the stash, Ritual on the trade site.
  */
 export const TABLET_MODS: Mod[] = [
   // Any tablet
@@ -76,6 +78,7 @@ export const TABLET_MODS: Mod[] = [
     id: 'ritual-omens',
     type: 'ritual',
     tier: 'check',
+    pair: true,
     text: ['Ritual Favours in Map have #% increased chance to be Omens'],
   },
   {
@@ -257,6 +260,7 @@ export const TABLET_MODS: Mod[] = [
     id: 'expedition-runic-mod',
     type: 'expedition',
     tier: 'check',
+    pair: true,
     text: ['Verisium Remnants have #% chance to add an additional Runic Modifier in Map'],
   },
   {

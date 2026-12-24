@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TYPES, buildSearches, DEFAULTS } from '../src/core/builder';
+import { explain } from '../src/core/explain';
 import { judge, parseItem } from '../src/core/item';
 import { atLeast, buildIndex, findFragments, MAX_LENGTH, searchMatches, splitToFit } from '../src/core/regex';
 import type { Settings } from '../src/core/types';
@@ -33,9 +34,7 @@ describe('fragments', () => {
       const re = new RegExp(findFragments(idx, m.text).join('|'), 'i');
       for (const o of TABLET_MODS)
         for (const t of o.text) {
-          // Lines that contain the whole wanted line cannot be told apart from it.
-          const contains = m.text.some((x) => t.toLowerCase().includes(x.toLowerCase()));
-          expect([m.id, t, re.test(fill(t))]).toEqual([m.id, t, o === m || contains]);
+          expect([m.id, t, re.test(fill(t))]).toEqual([m.id, t, o === m]);
         }
     }
   });
@@ -67,6 +66,60 @@ describe('tablet searches', () => {
       expect([raw, searchMatches(clean.value, raw)]).toEqual([raw, code === 'low']);
     }
   });
+  it('puts the known Expedition pair first', () => {
+    const s = set({ types: ['expedition'] });
+    const pair = buildSearches(s)[0]!;
+    expect(pair.id).toBe('sell-pair');
+    const remnant = 'Expeditions have 60% Surpassing chance to contain an additional Verisium Remnant';
+    const runic = 'Verisium Remnants have 35% chance to add an additional Runic Modifier in Map';
+    const rares = '30% increased number of Rare Expedition Monsters in Map';
+    // The search the maintainer uses in the game has to agree with ours.
+    const byHand = '"(xped)" "ant$" "^ve"';
+    for (const [mods, hit] of [
+      [[remnant, runic], true],
+      [[runic, remnant], true],
+      [[remnant], false],
+      [[runic], false],
+      [[remnant, rares], false],
+    ] as const) {
+      const item = `Rarity: Rare\nSample Relic\nExpedition Tablet\nAdds a Kalguuran Expedition to a Map\n${mods.join('\n')}`;
+      expect([mods, searchMatches(pair.value, item), searchMatches(byHand, item)]).toEqual([mods, hit, hit]);
+    }
+    const mods = (search: string) =>
+      explain(search, s).map((p) => p.traits.map((x) => (x.kind === 'mod' ? x.text.slice(0, 12) : x.kind)));
+    expect(mods(byHand)).toEqual([['type'], ['Expeditions '], ['Verisium Rem']]);
+    expect(mods(pair.value)).toEqual([['Expeditions '], ['Verisium Rem'], ['type']]);
+  });
+  it('finds every pair with a priority mod and no single mod', () => {
+    const pairs = buildSearches(set({})).filter((x) => x.id === 'sell-pair');
+    const lit = (...mods: string[]) =>
+      pairs.some((p) => searchMatches(p.value, `Rarity: Rare\n${mods.map(fill).join('\n')}`));
+    const known = ['ritual', 'expedition'];
+    for (const type of ALL_TYPES) {
+      const own = TABLET_MODS.filter((m) => m.type === type);
+      for (const a of own)
+        for (const b of own) {
+          const wanted = (m: (typeof own)[number]) => m.tier === 'check' && (!known.includes(type) || !!m.pair);
+          const hit =
+            a !== b && ((a.tier === 'high' && (b.tier === 'high' || wanted(b))) || (b.tier === 'high' && wanted(a)));
+          expect([a.id, b.id, lit(a.text[0]!, b.text[0]!)]).toEqual([a.id, b.id, hit]);
+        }
+    }
+  });
+  it('explains exactly the mods that were asked for', () => {
+    for (const goal of ['sell', 'run', 'clean'] as const) {
+      const s = set({ goal });
+      const shown = buildSearches(s)
+        .filter((x) => x.id !== 'sell-pair')
+        .flatMap((x) => explain(x.value, s))
+        .flatMap((p) => p.traits.flatMap((x) => (x.kind === 'mod' ? [x.text] : [])));
+      expect(shown.sort()).toEqual(
+        TABLET_MODS.filter((m) => m.tier !== 'low')
+          .map((m) => m.text[0]!)
+          .sort(),
+      );
+    }
+  });
   it('never discards unidentified, normal or unique tablets', () => {
     const clean = buildSearches(set({ goal: 'clean' }))[0]!.value;
     for (const t of [
@@ -90,6 +143,17 @@ describe('waystone searches', () => {
     expect(run.fits).toBe(true);
     for (const raw of SAMPLE_WAYSTONES)
       expect([raw, searchMatches(run.value, raw)]).toEqual([raw, judge(parseItem(raw)!, cfg).code === 'run']);
+  });
+  it('explain every condition', () => {
+    const cfg = set({ kind: 'waystone', goal: 'run', avoid: ['enfeeble'] });
+    const parts = explain(buildSearches(cfg)[0]!.value, cfg);
+    expect(parts.map((p) => [p.negate, p.traits.map((x) => x.kind)])).toEqual([
+      [false, ['tier']],
+      [false, ['stat']],
+      [false, ['stat']],
+      [false, ['stat']],
+      [true, ['mod']],
+    ]);
   });
   it('avoid each mod without catching the others', () => {
     for (const m of WAYSTONE_MODS) {
