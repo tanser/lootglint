@@ -18,6 +18,6 @@ export const PAGES: Page[] = [
 
 export const TOOLS = PAGES.filter((p) => p.tool);
 /** Ideas, not promises: shown as plain text on the home page until they work. */
-export const PLANNED: Key[] = ['planned.upgrades', 'planned.prices', 'planned.ledger', 'planned.builds'];
+export const PLANNED: Key[] = ['planned.upgrades', 'planned.prices', 'planned.builds'];
 export const SITE = 'https://lootglint.com';
 export const REPO = 'https://github.com/tanser/lootglint';
