@@ -109,7 +109,7 @@
   "about.data.text": "Mod texts were collected on {date}, during patch 1.0.1, from community data files. The default mod values come from a public farming guide, not from sales, so treat them as a starting point.",
   "about.data.link": "Read the guide on games.gg",
   "about.privacy": "What it knows about you",
-  "about.privacy.text": "Nothing. There is no account and no tracking. Your setups and pasted items stay in your browser. Lootglint never reads or changes the game, and it never asks for your password or session cookie.",
+  "about.privacy.text": "Very little. There is no account and there are no ads. We count visits with Cloudflare Web Analytics, to learn which tools are used: the page, the country, the site you came from, and your browser and device type. It uses no cookies or browser storage and does not follow you to other sites. Your setups and pasted items stay in your browser. Lootglint never reads or changes the game, and it never asks for your password or session cookie.",
   "about.who": "Who makes it",
   "about.who.text": "Lootglint is run by tanser as a community project. Claude, the AI model made by Anthropic, designed the interface and wrote the code (Claude Opus 5.6). Changes go through public pull requests and automated tests, so anyone can check the work. Anthropic does not run or endorse this site.",
   "about.code": "Read the code on GitHub",
