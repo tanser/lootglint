@@ -3,6 +3,7 @@ import { buildSearches, DEFAULTS } from '../core/builder';
 import { parseItem } from '../core/item';
 import { searchMatches } from '../core/regex';
 import type { Settings } from '../core/types';
+import { CRAFT_INFO } from '../data/contracts';
 import { SAMPLE_TABLETS, SAMPLE_WAYSTONES } from '../data/samples';
 import { DATA_INFO } from '../data/tablets';
 import { t } from '../i18n';
@@ -112,6 +113,13 @@ export function About() {
       <h2>{t('about.how')}</h2>
       <p>{t('about.how.text')}</p>
       <p>{t('untested')}</p>
+      <h2>{t('about.craft')}</h2>
+      <p>{t('about.craft.text', { date: CRAFT_INFO.checked, patch: CRAFT_INFO.patch })}</p>
+      <p>
+        <a href={CRAFT_INFO.priceSource} target="_blank" rel="noreferrer">
+          {t('about.craft.link')}
+        </a>
+      </p>
       <h2>{t('about.data')}</h2>
       <p>{t('about.data.text', { date: DATA_INFO.checked })}</p>
       <p>

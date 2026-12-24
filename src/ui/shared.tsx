@@ -4,6 +4,13 @@ import type { Settings } from '../core/types';
 import { TABLET_TYPES } from '../data/tablets';
 import { type Key, t } from '../i18n';
 
+/** 1.50 becomes 1.5, and a rounded zero never shows a minus sign. */
+export const num = (n: number, digits = 2) => String(Number(n.toFixed(digits)) + 0);
+export const signed = (n: number) => {
+  const size = num(Math.abs(n));
+  return size === '0' ? size : (n > 0 ? '+' : '\u2212') + size;
+};
+
 export type SorterProps = { s: Settings; set: (p: Partial<Settings>) => void };
 
 export function Choice<T extends string>({

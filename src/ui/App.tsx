@@ -4,6 +4,7 @@ import { DEFAULTS } from '../core/builder';
 import type { Settings } from '../core/types';
 import { t } from '../i18n';
 import { PAGES, REPO, TOOLS } from '../tools';
+import { CraftRun } from './CraftRun';
 import { Icon, Logo } from './icons';
 import { About, Check, Home } from './pages';
 import { Link, usePage } from './router';
@@ -101,7 +102,7 @@ export function App() {
           {TOOLS.map((p) => (
             <Link key={p.id} to={p.id} aria-current={page === p.id ? 'page' : undefined}>
               <Icon id={p.id} />
-              {t(`nav.short.${p.id as 'tablets' | 'waystones' | 'check'}`)}
+              {t(`nav.short.${p.id as 'tablets' | 'waystones' | 'check' | 'craft'}`)}
             </Link>
           ))}
         </nav>
@@ -122,6 +123,7 @@ export function App() {
             />
           )}
           {page === 'check' && <Check s={s} text={text} setText={setText} />}
+          {page === 'craft' && <CraftRun />}
           {page === 'about' && <About />}
           {!page && <Link to="home">{t('nav.home')}</Link>}
         </main>

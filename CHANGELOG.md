@@ -4,6 +4,10 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- Craft Run: buy an almost good item, make one small craft and sell it. It opens trade searches with the filters filled in, tells you the most to pay from the prices you look up, reads the crafted item, and keeps a log that separates luck from your picks. The run stays in your browser.
+
 ## [0.1.1] - 2026-12-24
 
 ### Added
