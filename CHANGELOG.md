@@ -4,6 +4,8 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
 ### Added
 
 - Visit counts with Cloudflare Web Analytics, without cookies. The About page says what is counted.
@@ -22,5 +24,6 @@ First public version. The searches pass the automated tests but have not been tr
 - About page: how the tools decide, where the data comes from and who makes them.
 - Price service for poe.ninja data. Not connected to the site yet.
 
-[Unreleased]: https://github.com/tanser/lootglint/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tanser/lootglint/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/tanser/lootglint/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/tanser/lootglint/releases/tag/v0.1.0
