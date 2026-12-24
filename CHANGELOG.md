@@ -4,6 +4,10 @@ Notable changes to Lootglint. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- Visit counts with Cloudflare Web Analytics, without cookies. The About page says what is counted.
+
 ## [0.1.0] - 2026-12-24
 
 First public version. The searches pass the automated tests but have not been tried in the game yet.

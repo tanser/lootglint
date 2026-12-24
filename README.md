@@ -14,7 +14,7 @@ An open source endgame toolkit for Path of Exile 2. It writes stash searches tha
 - **Check one item:** copy an item in the game with Ctrl+C and paste it to see why it is worth keeping.
 - **Your own values:** change what a mod is worth and every search follows.
 
-It runs in the browser, needs no account and never touches the game.
+It runs in the browser, needs no account and never touches the game. The public site counts visits with Cloudflare Web Analytics, without cookies. The code in this repository contains no analytics, so your own copy counts nothing.
 
 ## Run it
 
