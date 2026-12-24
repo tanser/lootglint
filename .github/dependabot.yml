@@ -9,6 +9,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    commit-message:
+      prefix: build
   - package-ecosystem: github-actions
     directory: /
     schedule:

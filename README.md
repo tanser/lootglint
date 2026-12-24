@@ -1,6 +1,7 @@
 # Lootglint
 
 [![CI](https://github.com/tanser/lootglint/actions/workflows/ci.yml/badge.svg)](https://github.com/tanser/lootglint/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/tanser/lootglint)](https://github.com/tanser/lootglint/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An open source endgame toolkit for Path of Exile 2. It writes stash searches that show which tablets and waystones to sell, run or throw out, and gives a verdict on a pasted item.
